@@ -1,0 +1,3 @@
+db.url=jdbc:postgresql://SEU-HOST-RDS:5432/postgres
+db.user=professor
+db.password=SUA_SENHA
