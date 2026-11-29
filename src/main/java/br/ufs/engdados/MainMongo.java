@@ -5,13 +5,17 @@ import static br.ufs.engdados.util.Entrada.lerInt;
 import static br.ufs.engdados.util.Entrada.lerLong;
 import static br.ufs.engdados.util.Entrada.lerNovoUsuario;
 
+import com.mongodb.ErrorCategory;
 import com.mongodb.MongoException;
+import com.mongodb.MongoWriteException;
 
 import br.ufs.engdados.config.MongoConexao;
 import br.ufs.engdados.modelo.Usuario;
 import br.ufs.engdados.mongo.UsuarioMongoDAO;
 
 public class MainMongo {
+
+	private static final int CODIGO_VALIDACAO = 121;
 
 	public static void main(String[] args) {
 		UsuarioMongoDAO dao;
@@ -51,10 +55,25 @@ public class MainMongo {
 				case 0 -> System.out.println("Até mais!");
 				default -> System.out.println("Opção inválida.");
 				}
+			} catch (MongoWriteException e) {
+				System.out.println(mensagemDeEscrita(e));
 			} catch (MongoException e) {
 				System.out.println("Erro no MongoDB: " + e.getMessage());
 			}
 		} while (op != 0);
 		MongoConexao.fechar();
+	}
+
+	private static String mensagemDeEscrita(MongoWriteException e) {
+		String detalhe = e.getError().getMessage();
+		if (e.getError().getCategory() == ErrorCategory.DUPLICATE_KEY) {
+			return detalhe.contains("login")
+					? "Já existe um usuário com esse login."
+					: "Já existe um usuário com esse CPF.";
+		}
+		if (e.getCode() == CODIGO_VALIDACAO) {
+			return "Dados inválidos: confira o CPF (até 13 dígitos) e os tamanhos de nome (100), login (45) e senha (32).";
+		}
+		return "Erro ao gravar no MongoDB: " + detalhe;
 	}
 }

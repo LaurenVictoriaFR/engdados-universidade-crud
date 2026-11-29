@@ -31,9 +31,24 @@ public class Main {
 				default -> System.out.println("Opção inválida.");
 				}
 			} catch (SQLException e) {
-				System.out.println("Erro no banco: " + e.getMessage());
+				System.out.println(mensagemDeErro(e));
 			}
 		} while (op != 0);
+	}
+
+	private static String mensagemDeErro(SQLException e) {
+		String estado = e.getSQLState() == null ? "" : e.getSQLState();
+		return switch (estado) {
+		case "23505" -> e.getMessage().contains("login")
+				? "Já existe um usuário com esse login."
+				: "Já existe um usuário com esse CPF.";
+		case "22003" -> "Dados inválidos: o CPF deve ter até 13 dígitos.";
+		case "22001" -> "Dados inválidos: confira os tamanhos de nome (100), login (45) e senha (32).";
+		case "23502" -> "Dados inválidos: há um campo obrigatório vazio.";
+		default -> estado.startsWith("08")
+				? "Não foi possível conectar ao banco: " + e.getMessage()
+				: "Erro no banco: " + e.getMessage();
+		};
 	}
 
 	private static void inserir() throws SQLException {
