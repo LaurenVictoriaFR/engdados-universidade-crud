@@ -23,6 +23,10 @@ public class Conexao {
 		return p;
 	}
 
+	public static String propriedade(String chave) {
+		return PROPS.getProperty(chave);
+	}
+
 	public static Connection getConexao() throws SQLException {
 		return DriverManager.getConnection(
 				PROPS.getProperty("db.url"),

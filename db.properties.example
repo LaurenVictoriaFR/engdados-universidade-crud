@@ -1,3 +1,5 @@
 db.url=jdbc:postgresql://SEU-HOST-RDS:5432/postgres
 db.user=professor
 db.password=SUA_SENHA
+mongo.uri=mongodb://SEU-HOST-EC2:27017
+mongo.db=universidade
