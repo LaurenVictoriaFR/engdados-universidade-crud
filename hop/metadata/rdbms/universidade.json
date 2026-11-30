@@ -1,0 +1,21 @@
+{
+  "rdbms": {
+    "POSTGRESQL": {
+      "databaseName": "${DB_UNIVERSIDADE}",
+      "pluginId": "POSTGRESQL",
+      "accessType": 0,
+      "hostname": "${DB_HOST}",
+      "password": "${DB_PASSWORD}",
+      "pluginName": "PostgreSQL",
+      "port": "${DB_PORT}",
+      "attributes": {
+        "FORCE_IDENTIFIERS_TO_LOWERCASE": "N",
+        "QUOTE_ALL_FIELDS": "N",
+        "PREFERRED_SCHEMA_NAME": ""
+      },
+      "manualUrl": "",
+      "username": "${DB_USER}"
+    }
+  },
+  "name": "universidade"
+}
