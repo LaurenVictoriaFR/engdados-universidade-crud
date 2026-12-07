@@ -1,7 +1,3 @@
--- Usuário usado pelos pipelines do Apache Hop (Parte 3).
--- Execute com o usuário administrador (postgres) do RDS, cada bloco no database indicado.
--- Troque TROQUE_ESTA_SENHA por uma senha forte e NÃO a coloque no GitHub.
-
 -- ============================================================
 -- BLOCO 1: conectado em qualquer database (o usuário vale para o servidor todo)
 -- ============================================================
