@@ -83,3 +83,12 @@ erDiagram
 - O professor do CSV de docentes é ligado ao da turma pelo nome; o departamento de lotação, pelo nome da unidade. A disciplina é ligada ao departamento pela sigla.
 - Para somar alunos, some `num_matriculados` direto no fato: cada turma aparece uma única vez.
 - Turmas do PostgreSQL sem ano ou semestre ficam fora do fato. Turmas sem número entram como "TURMA S/N <id>", e números com 3 ou mais dígitos são mantidos inteiros.
+
+## Carga completa
+
+`hop/workflows/wf_carga_estrela.hwf` esvazia o esquema estrela e roda os pipelines na ordem.
+
+- `pl_dim_professor`: PostgreSQL e MongoDB casam pela matrícula; o CSV de docentes casa pelo nome sem acento e só inclui quem não veio dos bancos. Pós-doutorado conta como Doutorado e "sem titulação" fica sem formação. Docentes de turmas de graduação que não estão em nenhuma dessas fontes entram só com o nome.
+- Fonte MongoDB do fato: só entram as turmas que ainda não vieram do PostgreSQL, para cada turma aparecer uma única vez.
+- Variáveis do ambiente do Hop: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_UNIVERSIDADE`, `DB_DW`, `CSV_DIR`, `MONGO_HOST`, `MONGO_PORT`, `MONGO_DB`.
+- Ainda falta no workflow: o fato com os CSVs de turmas e a versão definitiva de `dim_disciplina`.

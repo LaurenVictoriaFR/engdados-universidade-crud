@@ -12,21 +12,13 @@ import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.model.ValidationOptions;
 
 /*
- * Cria as coleções estudante, professor e cursa no MongoDB, com os validadores
- * de tipo e domínio e os índices únicos de cpf.
+ * Cria a coleção professor no MongoDB, com o validador de tipo e domínio e o
+ * índice único de cpf.
  */
 public class EsquemasAcademicos {
 
 	public static void criarSeNecessario(MongoDatabase banco) {
 		List<String> existentes = banco.listCollectionNames().into(new ArrayList<>());
-		if (!existentes.contains("estudante")) {
-			criar(banco, "estudante", List.of("_id"), new Document()
-					.append("_id", matricula())
-					.append("cpf", cpf())
-					.append("mc", new Document("bsonType", List.of("int", "null")).append("minimum", -99).append("maximum", 99))
-					.append("ano_ingresso", opcional("int")));
-			criarCpfUnico(banco, "estudante");
-		}
 		if (!existentes.contains("professor")) {
 			criar(banco, "professor", List.of("_id"), new Document()
 					.append("_id", matricula())
@@ -37,18 +29,6 @@ public class EsquemasAcademicos {
 					.append("tipo_jornada_trabalho", enumeracao("20h", "40h", "DE"))
 					.append("salario", opcional("double")));
 			criarCpfUnico(banco, "professor");
-		}
-		if (!existentes.contains("cursa")) {
-			// A chave primária composta de cursa vira um _id com os dois campos
-			Document chave = new Document("bsonType", "object")
-					.append("required", List.of("mat_estudante", "id_turma"))
-					.append("additionalProperties", false)
-					.append("properties", new Document()
-							.append("mat_estudante", matricula())
-							.append("id_turma", new Document("bsonType", "int")));
-			criar(banco, "cursa", List.of("_id"), new Document()
-					.append("_id", chave)
-					.append("nota", opcional("double")));
 		}
 	}
 
