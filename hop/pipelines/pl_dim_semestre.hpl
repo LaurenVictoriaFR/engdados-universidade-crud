@@ -3,7 +3,7 @@
   <info>
     <name>pl_dim_semestre</name>
     <name_sync_with_filename>Y</name_sync_with_filename>
-    <description>Carrega dim_semestre a partir dos CSVs de turmas e do PostgreSQL, uma linha por ano e período.</description>
+    <description>Carrega dim_semestre a partir dos CSVs de turmas, do PostgreSQL e do MongoDB, uma linha por ano e período.</description>
     <extended_description/>
     <pipeline_version/>
     <pipeline_type>Normal</pipeline_type>
@@ -48,6 +48,16 @@
     </hop>
     <hop>
       <from>Unir fontes</from>
+      <to>Unir com MongoDB</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>MongoDB semestre</from>
+      <to>Unir com MongoDB</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unir com MongoDB</from>
       <to>Ordenar por ano, periodo e prioridade</to>
       <enabled>Y</enabled>
     </hop>
@@ -400,7 +410,7 @@
         <group/>
         <length>-1</length>
         <name>prioridade</name>
-        <nullif>2</nullif>
+        <nullif>3</nullif>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
         <type>Integer</type>
@@ -581,6 +591,77 @@
     <attributes/>
     <GUI>
       <xloc>1440</xloc>
+      <yloc>160</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>MongoDB semestre</name>
+    <type>MongoDbInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>mongo</connection>
+    <fields_name/>
+    <collection>semestre</collection>
+    <json_field_name>json</json_field_name>
+    <json_query>[{"$project": {"_id": 0, "ano": 1, "periodo": "$semestre", "data_inicio": {"$dateAdd": {"startDate": "$data_inicio", "unit": "hour", "amount": 12}}, "data_fim": {"$dateAdd": {"startDate": "$data_fom", "unit": "hour", "amount": 12}}, "prioridade": {"$literal": 2}}}]</json_query>
+    <output_json>N</output_json>
+    <query_is_pipeline>Y</query_is_pipeline>
+    <execute_for_each_row>N</execute_for_each_row>
+    <mongo_fields>
+      <mongo_field>
+        <field_name>ano</field_name>
+        <field_path>$.ano</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>periodo</field_name>
+        <field_path>$.periodo</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>data_inicio</field_name>
+        <field_path>$.data_inicio</field_path>
+        <field_type>Date</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>data_fim</field_name>
+        <field_path>$.data_fim</field_path>
+        <field_type>Date</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>prioridade</field_name>
+        <field_path>$.prioridade</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+    </mongo_fields>
+    <attributes/>
+    <GUI>
+      <xloc>864</xloc>
+      <yloc>288</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Unir com MongoDB</name>
+    <type>Append</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <head_name>Unir fontes</head_name>
+    <tail_name>MongoDB semestre</tail_name>
+    <attributes/>
+    <GUI>
+      <xloc>960</xloc>
       <yloc>160</yloc>
     </GUI>
   </transform>
