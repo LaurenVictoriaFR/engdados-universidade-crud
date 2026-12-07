@@ -1,4 +1,4 @@
-package br.ufs.engdados;
+package br.ufs.engdados.mongo;
 
 import static br.ufs.engdados.util.Entrada.lerData;
 import static br.ufs.engdados.util.Entrada.lerInt;
@@ -11,8 +11,6 @@ import com.mongodb.MongoWriteException;
 import br.ufs.engdados.config.MongoConexao;
 import br.ufs.engdados.modelo.Curso;
 import br.ufs.engdados.modelo.Vinculo;
-import br.ufs.engdados.mongo.CursoMongoDAO;
-import br.ufs.engdados.mongo.VinculoMongoDAO;
 
 // Menu do CRUD NoSQL (Parte 2) de curso e vínculo
 public class MainMongoCursoVinculo {

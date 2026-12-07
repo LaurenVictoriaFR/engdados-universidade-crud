@@ -1,4 +1,4 @@
-package br.ufs.engdados;
+package br.ufs.engdados.mongo;
 
 import static br.ufs.engdados.util.Entrada.editarUsuario;
 import static br.ufs.engdados.util.Entrada.lerInt;
@@ -11,7 +11,6 @@ import com.mongodb.MongoWriteException;
 
 import br.ufs.engdados.config.MongoConexao;
 import br.ufs.engdados.modelo.Usuario;
-import br.ufs.engdados.mongo.UsuarioMongoDAO;
 
 /*
  * Menu de console do CRUD de usuário no MongoDB, com mensagens claras para os

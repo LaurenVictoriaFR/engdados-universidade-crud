@@ -1,4 +1,4 @@
-package br.ufs.engdados;
+package br.ufs.engdados.migracao;
 
 import static com.mongodb.client.model.Filters.eq;
 

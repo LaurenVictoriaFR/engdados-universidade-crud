@@ -1,4 +1,4 @@
-package br.ufs.engdados;
+package br.ufs.engdados.relacional;
 
 import static br.ufs.engdados.util.Entrada.lerData;
 import static br.ufs.engdados.util.Entrada.lerInt;
@@ -12,7 +12,6 @@ import org.postgresql.util.PSQLException;
 import br.ufs.engdados.modelo.Professor;
 import br.ufs.engdados.modelo.TipoFormacao;
 import br.ufs.engdados.modelo.TipoJornada;
-import br.ufs.engdados.relacional.ProfessorDAO;
 
 // Menu do CRUD relacional de professor (Parte 1)
 public class MainProfessor {

@@ -1,4 +1,4 @@
-package br.ufs.engdados;
+package br.ufs.engdados.relacional;
 
 import static br.ufs.engdados.util.Entrada.editarUsuario;
 import static br.ufs.engdados.util.Entrada.lerInt;
@@ -8,7 +8,6 @@ import static br.ufs.engdados.util.Entrada.lerNovoUsuario;
 import java.sql.SQLException;
 
 import br.ufs.engdados.modelo.Usuario;
-import br.ufs.engdados.relacional.UsuarioDAO;
 
 /*
  * Menu de console do CRUD de usuário no PostgreSQL (inserir, listar, buscar,

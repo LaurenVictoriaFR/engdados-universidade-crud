@@ -1,4 +1,4 @@
-package br.ufs.engdados;
+package br.ufs.engdados.mongo;
 
 import static br.ufs.engdados.util.Entrada.lerInt;
 import static br.ufs.engdados.util.Entrada.lerTexto;
@@ -9,7 +9,6 @@ import com.mongodb.MongoWriteException;
 
 import br.ufs.engdados.config.MongoConexao;
 import br.ufs.engdados.modelo.Estudante;
-import br.ufs.engdados.mongo.EstudanteMongoDAO;
 
 // Menu do CRUD MongoDB de estudante
 // Cada operacao mostra o efeito no banco (antes e depois) para o video

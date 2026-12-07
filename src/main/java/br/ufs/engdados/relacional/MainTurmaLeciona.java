@@ -1,4 +1,4 @@
-package br.ufs.engdados;
+package br.ufs.engdados.relacional;
 
 import static br.ufs.engdados.util.Entrada.lerInt;
 import static br.ufs.engdados.util.Entrada.lerTexto;
@@ -8,8 +8,6 @@ import java.util.List;
 
 import br.ufs.engdados.modelo.Leciona;
 import br.ufs.engdados.modelo.Turma;
-import br.ufs.engdados.relacional.LecionaDAO;
-import br.ufs.engdados.relacional.TurmaDAO;
 
 // Menu do CRUD relacional de turma e leciona
 // Cada operação mostra o efeito no banco (antes e depois) para o vídeo
