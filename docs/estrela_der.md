@@ -74,7 +74,7 @@ erDiagram
 
 - Os pipelines do fato gravam duas tabelas: `fato_turma` (uma linha por turma) e `ponte_turma_professor` (uma linha por turma e professor).
 - Fonte PostgreSQL: a chave natural (disciplina, turma, semestre) é única, então `pl_ponte_turma_professor_postgresql` busca o `sk_fato` no fato por essa chave mais `fonte = 'POSTGRESQL'`. Rode antes `pl_fato_turma_postgresql`.
-- Fonte CSV: o `sk_fato` deve ser gerado no pipeline (passo "Adicionar sequência" com a sequência `dw.fato_turma_sk_fato_seq`) antes de gravar, para o mesmo valor ir ao fato e à ponte. Não dá para recuperá-lo depois pela chave natural: no CSV de turmas, 192 combinações de disciplina, turma e semestre se repetem (polos e turmas diferentes), e 10 delas se repetem até com o mesmo local.
+- Fonte CSV: o `sk_fato` é numerado no próprio pipeline a partir de 1.000.000.000, sem usar a sequência do banco. `pl_fato_turma_csv` guarda os docentes de cada turma num arquivo temporário, lido em seguida por `pl_ponte_turma_professor_csv` na mesma máquina. A chave natural não serve para recuperar a turma, porque no CSV há combinações de disciplina, turma e semestre repetidas.
 - Por isso `fato_turma` não tem restrição única pela chave natural. Rodar um pipeline duas vezes duplica as turmas; esvazie as tabelas antes de recarregar.
 - Ordem de carga: dimensões (departamento, semestre, disciplina, professor), depois o fato, depois a ponte.
 - Turmas sem docente informado (cerca de 0,2% do CSV) ficam no fato sem nenhuma linha na ponte.
@@ -91,4 +91,5 @@ erDiagram
 - `pl_dim_professor`: PostgreSQL e MongoDB casam pela matrícula; o CSV de docentes casa pelo nome sem acento e só inclui quem não veio dos bancos. Pós-doutorado conta como Doutorado e "sem titulação" fica sem formação. Docentes de turmas de graduação que não estão em nenhuma dessas fontes entram só com o nome.
 - Fonte MongoDB do fato: só entram as turmas que ainda não vieram do PostgreSQL, para cada turma aparecer uma única vez.
 - Variáveis do ambiente do Hop: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_UNIVERSIDADE`, `DB_DW`, `CSV_DIR`, `MONGO_HOST`, `MONGO_PORT`, `MONGO_DB`.
-- Ainda falta no workflow: o fato com os CSVs de turmas e a versão definitiva de `dim_disciplina`.
+- `pl_dim_disciplina`: PostgreSQL, MongoDB e componentes de graduação (`nivel = G`) do CSV, uma linha por código.
+- Fonte CSV do fato: só turmas de graduação de 2020 a 2026, identificadas pelo nível do componente curricular.

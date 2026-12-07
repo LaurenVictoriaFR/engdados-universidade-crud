@@ -2,7 +2,7 @@
 <workflow>
   <name>wf_carga_estrela</name>
   <name_sync_with_filename>Y</name_sync_with_filename>
-  <description>Esvazia o esquema estrela e roda as cargas na ordem: dimensoes, fato e ponte do PostgreSQL, fato e ponte do MongoDB.</description>
+  <description>Esvazia o esquema estrela e roda as cargas na ordem: dimensoes, fato e ponte do PostgreSQL, fato e ponte do MongoDB e dos CSVs.</description>
   <extended_description/>
   <workflow_version/>
   <parameters/>
@@ -71,11 +71,11 @@ TRUNCATE TABLE dw.ponte_turma_professor, dw.fato_turma, dw.dim_disciplina, dw.di
       <attributes_hac/>
     </action>
     <action>
-      <name>pl_prov_dim_disciplina</name>
+      <name>pl_dim_disciplina</name>
       <description/>
       <type>PIPELINE</type>
       <attributes/>
-      <filename>${PROJECT_HOME}/pipelines/provisorios/pl_prov_dim_disciplina.hpl</filename>
+      <filename>${PROJECT_HOME}/pipelines/pl_dim_disciplina.hpl</filename>
       <loglevel>Basic</loglevel>
       <parameters>
         <pass_all_parameters>Y</pass_all_parameters>
@@ -172,6 +172,40 @@ TRUNCATE TABLE dw.ponte_turma_professor, dw.fato_turma, dw.dim_disciplina, dw.di
       <yloc>256</yloc>
       <attributes_hac/>
     </action>
+    <action>
+      <name>pl_fato_turma_csv</name>
+      <description/>
+      <type>PIPELINE</type>
+      <attributes/>
+      <filename>${PROJECT_HOME}/pipelines/pl_fato_turma_csv.hpl</filename>
+      <loglevel>Basic</loglevel>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <parallel>N</parallel>
+      <xloc>96</xloc>
+      <yloc>416</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>pl_ponte_turma_professor_csv</name>
+      <description/>
+      <type>PIPELINE</type>
+      <attributes/>
+      <filename>${PROJECT_HOME}/pipelines/pl_ponte_turma_professor_csv.hpl</filename>
+      <loglevel>Basic</loglevel>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <parallel>N</parallel>
+      <xloc>288</xloc>
+      <yloc>416</yloc>
+      <attributes_hac/>
+    </action>
   </actions>
   <hops>
     <hop>
@@ -197,13 +231,13 @@ TRUNCATE TABLE dw.ponte_turma_professor, dw.fato_turma, dw.dim_disciplina, dw.di
     </hop>
     <hop>
       <from>pl_dim_semestre</from>
-      <to>pl_prov_dim_disciplina</to>
+      <to>pl_dim_disciplina</to>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>pl_prov_dim_disciplina</from>
+      <from>pl_dim_disciplina</from>
       <to>pl_dim_professor</to>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
@@ -233,6 +267,20 @@ TRUNCATE TABLE dw.ponte_turma_professor, dw.fato_turma, dw.dim_disciplina, dw.di
     <hop>
       <from>pl_fato_turma_mongodb</from>
       <to>pl_ponte_turma_professor_mongodb</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>pl_ponte_turma_professor_mongodb</from>
+      <to>pl_fato_turma_csv</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>pl_fato_turma_csv</from>
+      <to>pl_ponte_turma_professor_csv</to>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
       <enabled>Y</enabled>
