@@ -7,6 +7,10 @@ import br.ufs.engdados.modelo.Usuario;
 import br.ufs.engdados.mongo.UsuarioMongoDAO;
 import br.ufs.engdados.relacional.UsuarioDAO;
 
+/*
+ * Copia os usuários do PostgreSQL para a coleção usuario do MongoDB.
+ * Quem já existe é atualizado, então pode ser executado mais de uma vez.
+ */
 public class MigracaoUsuarios {
 
 	public static void main(String[] args) throws SQLException {

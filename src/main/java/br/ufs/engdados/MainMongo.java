@@ -13,8 +13,13 @@ import br.ufs.engdados.config.MongoConexao;
 import br.ufs.engdados.modelo.Usuario;
 import br.ufs.engdados.mongo.UsuarioMongoDAO;
 
+/*
+ * Menu de console do CRUD de usuário no MongoDB, com mensagens claras para os
+ * erros de validação, de chave repetida e de conexão.
+ */
 public class MainMongo {
 
+	// Código que o MongoDB devolve quando o documento não passa no validador
 	private static final int CODIGO_VALIDACAO = 121;
 
 	public static void main(String[] args) {

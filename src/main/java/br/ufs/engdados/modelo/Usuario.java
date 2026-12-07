@@ -4,6 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+ * Classe que representa um usuário, usada no CRUD relacional e no do MongoDB.
+ */
 public class Usuario {
 
 	private long cpf; // NUMERIC(13)

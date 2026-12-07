@@ -7,7 +7,10 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/** Abre conexões com o PostgreSQL (RDS) usando o arquivo db.properties da raiz do projeto. */
+/*
+ * Lê o arquivo db.properties da raiz do projeto e abre conexões com o
+ * PostgreSQL (RDS).
+ */
 public class Conexao {
 
 	private static final Properties PROPS = carregar();

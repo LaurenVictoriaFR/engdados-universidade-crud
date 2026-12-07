@@ -1,3 +1,7 @@
+/*
+ * Esvazia todas as tabelas do esquema estrela e reinicia as chaves, para uma
+ * nova carga do zero.
+ */
 TRUNCATE TABLE
 	dw.ponte_turma_professor,
 	dw.fato_turma,

@@ -21,6 +21,10 @@ import com.mongodb.client.model.ValidationOptions;
 import br.ufs.engdados.config.MongoConexao;
 import br.ufs.engdados.modelo.Usuario;
 
+/*
+ * CRUD da coleção usuario no MongoDB. Cria a coleção com validador e índice
+ * único de login e, ao excluir um usuário, anula o cpf em estudante e professor.
+ */
 public class UsuarioMongoDAO {
 
 	private static final String COLECAO = "usuario";
@@ -37,6 +41,7 @@ public class UsuarioMongoDAO {
 		if (banco.listCollectionNames().into(new ArrayList<>()).contains(COLECAO)) {
 			return;
 		}
+		// O validador faz o papel dos tipos, tamanhos e NOT NULL do relacional
 		Document texto = new Document("bsonType", "string");
 		Document listaTexto = new Document("bsonType", "array").append("items", texto);
 		Document esquema = new Document("bsonType", "object")
@@ -51,6 +56,7 @@ public class UsuarioMongoDAO {
 						.append("senha", new Document("bsonType", List.of("string", "null")).append("maxLength", 32)));
 		banco.createCollection(COLECAO, new CreateCollectionOptions()
 				.validationOptions(new ValidationOptions().validator(new Document("$jsonSchema", esquema))));
+		// Índice parcial: o login só precisa ser único quando preenchido
 		banco.getCollection(COLECAO).createIndex(new Document("login", 1),
 				new IndexOptions().unique(true)
 						.partialFilterExpression(new Document("login", new Document("$type", "string"))));
@@ -77,6 +83,7 @@ public class UsuarioMongoDAO {
 		return colecao.replaceOne(eq("_id", u.getCpf()), paraDocumento(u)).getMatchedCount() > 0;
 	}
 
+	// O MongoDB não tem chave estrangeira, então o ON DELETE SET NULL é feito aqui (sem transação)
 	public boolean excluir(long cpf) {
 		boolean removido = colecao.deleteOne(eq("_id", cpf)).getDeletedCount() > 0;
 		if (removido) {

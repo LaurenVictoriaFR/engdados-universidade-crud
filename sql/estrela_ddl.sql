@@ -1,3 +1,7 @@
+/*
+ * Cria o esquema estrela no schema dw: dimensões departamento, semestre,
+ * disciplina e professor, fato de turmas e ponte entre turma e professor.
+ */
 CREATE SCHEMA IF NOT EXISTS dw;
 
 CREATE TABLE dw.dim_departamento (
@@ -41,11 +45,14 @@ CREATE TABLE dw.dim_professor (
 	tipo_jornada VARCHAR(30),
 	formacao VARCHAR(30),
 	sk_departamento_lotacao INT,
+	matricula VARCHAR(20),
 	CONSTRAINT pk_dim_professor PRIMARY KEY (sk_professor),
-	CONSTRAINT uq_dim_professor_nome UNIQUE (nome),
+	CONSTRAINT uq_dim_professor_matricula UNIQUE (matricula),
 	CONSTRAINT fk_dim_professor_departamento FOREIGN KEY (sk_departamento_lotacao)
 		REFERENCES dw.dim_departamento (sk_departamento)
 );
+
+CREATE INDEX ix_dim_professor_nome ON dw.dim_professor (nome);
 
 CREATE TABLE dw.fato_turma (
 	sk_fato BIGSERIAL,

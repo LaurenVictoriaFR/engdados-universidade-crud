@@ -18,7 +18,10 @@ import java.util.List;
 import br.ufs.engdados.config.Conexao;
 import br.ufs.engdados.modelo.Usuario;
 
-// CRUD da tabela universidade.usuario (PostgreSQL) com PreparedStatement 
+/*
+ * CRUD da tabela universidade.usuario no PostgreSQL com PreparedStatement.
+ * Também gera o hash MD5 da senha.
+ */
 public class UsuarioDAO {
 
 	private static final String COLUNAS = "cpf, nome, data_nascimento, email, telefone, login, senha";
@@ -115,6 +118,7 @@ public class UsuarioDAO {
 				rs.getString("senha"));
 	}
 
+	// Converte o array do PostgreSQL (email e telefone) em lista
 	private List<String> paraLista(Array a) throws SQLException {
 		if (a == null) {
 			return new ArrayList<>();

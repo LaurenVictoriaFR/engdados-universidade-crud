@@ -10,6 +10,9 @@ import java.util.Scanner;
 import br.ufs.engdados.modelo.Usuario;
 import br.ufs.engdados.relacional.UsuarioDAO;
 
+/*
+ * Leitura e validação dos dados digitados no console, compartilhada pelos menus.
+ */
 public class Entrada {
 
 	private static final Scanner in = new Scanner(System.in);
@@ -73,12 +76,14 @@ public class Entrada {
 		u.setDataNascimento(lerData("Data de nascimento (AAAA-MM-DD): ", null));
 		u.setEmails(separar(lerTexto("Emails (separados por vírgula): ")));
 		u.setTelefones(separar(lerTexto("Telefones (separados por vírgula): ")));
+		// Login vazio vira null, para não contar como repetido no índice único
 		String login = lerTexto("Login: ");
 		u.setLogin(login.isEmpty() ? null : login);
 		u.setSenha(UsuarioDAO.hashSenha(lerTexto("Senha: ")));
 		return u;
 	}
 
+	// Enter em branco mantém o valor atual do campo
 	public static void editarUsuario(Usuario u) {
 		System.out.println("Atual: " + u + "\n(Enter mantém o valor atual)");
 		String nome = lerTexto("Nome [" + u.getNome() + "]: ");

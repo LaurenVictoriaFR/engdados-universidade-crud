@@ -10,6 +10,10 @@ import java.sql.SQLException;
 import br.ufs.engdados.modelo.Usuario;
 import br.ufs.engdados.relacional.UsuarioDAO;
 
+/*
+ * Menu de console do CRUD de usuário no PostgreSQL (inserir, listar, buscar,
+ * atualizar e excluir), com mensagens claras para os erros do banco.
+ */
 public class Main {
 
 	private static final UsuarioDAO usuarioDAO = new UsuarioDAO();
@@ -36,6 +40,7 @@ public class Main {
 		} while (op != 0);
 	}
 
+	// Traduz o SQLState do PostgreSQL (23505 = chave repetida, 08xxx = conexão)
 	private static String mensagemDeErro(SQLException e) {
 		String estado = e.getSQLState() == null ? "" : e.getSQLState();
 		return switch (estado) {
